@@ -12,6 +12,16 @@ A lean, clean, coherent workflow template for solo product developers using Clau
 
 ## Quick Start
 
+### First-Time Setup
+
+**Install global commands** (do this once):
+```bash
+cd ~/prog/DevOps  # Or wherever you cloned this template
+bash scripts/install-global-commands.sh
+```
+
+This installs commands like `/commit`, `/onboard`, `/verify`, `/init-features` to `~/.claude/commands/` so they work in **all your projects**.
+
 ### Using This Template
 
 ```bash
@@ -22,21 +32,28 @@ cd my-new-project
 # Initialize Bun project
 bun init
 
+# Optional: Set up feature tracking
+/init-features
+
 # Update CLAUDE.md with your project details
 # Then start coding!
 ```
 
 ### Available Commands
 
-| Command | Purpose |
-|---------|---------|
-| `/verify` | Run typecheck + test + lint |
-| `/commit` | Verify → commit → push workflow |
-| `/onboard` | Re-orient after time away |
-| `/review` | Self-review checklist |
-| `/fix-types` | Fix TypeScript errors |
-| `/add-tests` | Generate tests for code |
-| `/pr` | Create pull request |
+| Command | Purpose | Scope |
+|---------|---------|-------|
+| `/commit` | Verify → commit → push workflow | Global* |
+| `/onboard` | Re-orient after time away | Global* |
+| `/verify` | Run typecheck + test + lint | Global* |
+| `/init-features` | Set up GitHub feature tracking | Global* |
+| `/review` | Self-review checklist | Project |
+| `/fix-types` | Fix TypeScript errors | Project |
+| `/add-tests` | Generate tests for code | Project |
+| `/pr` | Create pull request | Project |
+
+**Global commands** should be copied to `~/.claude/commands/` to use across all projects.
+**Project commands** are included in the template and can override global ones.
 
 ### Workflow Philosophy
 

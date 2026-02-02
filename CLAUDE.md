@@ -38,12 +38,22 @@ After any change: `bun run typecheck && bun test && bun run lint`
 If UI changes: verify in browser at localhost:3000
 
 ## Slash Commands
-- `/verify` - Run full verification suite
+
+### Global Commands (Install to `~/.claude/commands/`)
+These should be available across all your projects:
 - `/commit` - Verify, commit, push workflow
 - `/onboard` - Re-familiarize with project after absence
+- `/verify` - Run full verification suite
+- `/init-features` - Set up GitHub feature tracking
+
+### Project-Specific Commands (In `.claude/commands/`)
+These can override or extend global commands:
 - `/review` - Self-review checklist before merging
 - `/fix-types` - Analyze and fix TypeScript errors
 - `/add-tests` - Generate tests for specified file
+- `/pr` - Create pull request with description
+
+**Note:** Claude Code looks for commands in both `~/.claude/commands/` (global) and `./.claude/commands/` (project). Project commands override global ones with the same name.
 
 ## Git Workflow
 - Trunk-based: commit directly to main for small verified changes
